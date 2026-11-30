@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   backend:
     build:
@@ -11,13 +9,17 @@ services:
     env_file:
       - .env
     networks:
-      - capstone-network
+      capstone-network:
+        aliases:
+          - backend-service
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: capstone-webapp-frontend
+    ports:
+      - "3001:80"
     depends_on:
       - backend
     networks:
@@ -29,7 +31,7 @@ services:
       dockerfile: nginx/Dockerfile
     container_name: capstone-nginx
     ports:
-      - "3000:80"
+      - "3002:80"
     depends_on:
       - frontend
       - backend

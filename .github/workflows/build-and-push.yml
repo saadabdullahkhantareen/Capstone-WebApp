@@ -228,14 +228,14 @@ jobs:
     steps:
       # ── 1. Checkout INFRA repo ───────────────────────────────────────────────
       # INFRA_REPO_TOKEN is a fine-grained PAT scoped to:
-      #   - Repository: kalpit10/cloud-native-ecommerce-platform only
+      #   - Repository: saadabdullahkhantareen/Fully-Automated-EKS-GitOps-Platform only
       #   - Permissions: contents:write only
       - name: Checkout infra repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         # pin: actions/checkout v4.2.2
         with:
-          repository: kalpit10/cloud-native-ecommerce-platform
-          ref: phase1-test
+          repository: saadabdullahkhantareen/Fully-Automated-EKS-GitOps-Platform
+          ref: main
           token: ${{ secrets.INFRA_REPO_TOKEN }}
           path: infra-repo
 
@@ -253,7 +253,7 @@ jobs:
           IMAGE_TAG: ${{ github.sha }}
           # Hardcoding account ID prefix is acceptable — it's not a secret,
           # it's visible in any ECR URI, Terraform output, or AWS console.
-          ECR_REGISTRY: "395136123952.dkr.ecr.us-east-1.amazonaws.com"
+          ECR_REGISTRY: "395306721588.dkr.ecr.us-east-1.amazonaws.com"
         run: |
           cd infra-repo
 
@@ -310,5 +310,5 @@ jobs:
           Triggered by: ${{ github.event_name }}
           Environment: ${{ github.event.inputs.environment || 'dev' }}"
 
-          git push origin phase1-test
-          echo "Manifest update committed and pushed to phase1-test."
+          git push origin main
+          echo "Manifest update committed and pushed to main."

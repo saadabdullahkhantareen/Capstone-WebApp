@@ -5,7 +5,7 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 
 # Copy package files first for caching
-COPY ../package*.json ./
+COPY package*.json ./
 
 # Install dependencies
 RUN npm install
