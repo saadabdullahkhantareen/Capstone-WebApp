@@ -15,7 +15,9 @@ COPY . .
 
 # ---- Stage 2: Create the final image -----
 
-FROM node:22-alpine 
+FROM node:22-alpine
+
+RUN apk upgrade --no-cache
 
 WORKDIR /app
 

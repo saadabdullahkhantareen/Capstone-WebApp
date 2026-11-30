@@ -16,6 +16,9 @@ RUN npm run build
 #----- Stage 2: Serve the React application using Nginx -----
 FROM nginx:1.31.1-alpine3.23
 
+# Fix CVE-2026-111497: upgrade brotli-libs to the fixed version
+RUN apk update && apk upgrade --no-cache brotli-libs
+
 # Remove the default Nginx static files
 RUN rm -rf /usr/share/nginx/html/*
 
